@@ -1,0 +1,1 @@
+output "info" { value = "stub" }

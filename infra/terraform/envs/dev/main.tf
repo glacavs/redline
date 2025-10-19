@@ -1,0 +1,16 @@
+terraform {
+  required_version = ">= 1.6.0"
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = ">= 5.0"
+    }
+  }
+}
+provider "aws" {
+  region = "sa-east-1"
+}
+module "network" {
+  source = "../../modules/network"
+  tags = { env = "dev", app = "redline" }
+}
