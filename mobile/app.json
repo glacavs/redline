@@ -4,12 +4,6 @@
     "slug": "redline",
     "scheme": "redline",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
-    "splash": {
-      "image": "./assets/splash.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
-    },
     "updates": {
       "fallbackToCacheTimeout": 0
     },
@@ -20,13 +14,38 @@
       "supportsTablet": true
     },
     "android": {
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#FFFFFF"
-      }
+        "softwareKeyboardLayoutMode": "resize",
+        "adaptiveIcon": { 
+          "foregroundImage": "./assets/adaptive-icon.png", 
+          "backgroundColor": "#FFFFFF" 
+        }
     },
+
+    "androidStatusBar": {
+      "translucent": false,
+      "backgroundColor": "#1a1c1f",
+      "barStyle": "light-content"
+    },
+
+    "androidNavigationBar": {
+      //"translucent": false,      
+      //"barStyle": "light-content",
+      //"backgroundColor": "#121416",     
+      //"visible": "immersive"  // ou "leanback"; evita cinza do sistema
+      "barStyle": "light",
+      "backgroundColor": "#121416",
+      "behavior": "inset-swipe"   // não cobre o conteúdo ao abrir menu
+    },
+
     "web": {
       "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store"
+    ],
+    "experiments": {
+      "typedRoutes": true
     }
   }
 }
